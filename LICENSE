@@ -1,0 +1,33 @@
+Copyright (c) 2026 Daniel Landi. All rights reserved.
+
+This repository (panagora.ai) and everything in it, except the third-party
+material described below, is proprietary. That includes the site's pages, its
+text, its design and stylesheets, its images and video, and its configuration.
+
+No licence is granted. Without the prior written permission of the copyright
+holder, you may not use, copy, modify, merge, publish, distribute, sublicense,
+sell, or create derivative works from any part of this repository, in whole or
+in part, by any means. Being able to read the published website does not grant
+any of these rights either.
+
+Access to this repository, or its being visible to you, grants no rights. That
+includes access through accidental or unauthorised publication, a fork, a
+mirror, a cache, an archive, or a copy made by any other means. If this
+repository has been made available to you by mistake, you may not use it, and
+you are asked to delete any copy you hold.
+
+THIS REPOSITORY IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED. IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM,
+DAMAGES OR OTHER LIABILITY ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+REPOSITORY OR ITS USE.
+
+Third-party material
+--------------------
+
+Material from other projects stays under its own licence; this notice does not
+change it.
+
+- Open-source packages, tools and models that this repository depends on or
+  installs are under their own licences and are not part of this repository.
+- Third-party code, fonts, data, images, audio or video committed here keep
+  the licence stated where that material is credited.
