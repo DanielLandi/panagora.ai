@@ -1,0 +1,7 @@
+# Workspace baseline (repo hygiene, 2026-12-06)
+.DS_Store
+.env
+.env.local
+.env.*.local
+.claude/settings.local.json
+.claude/worktrees/
