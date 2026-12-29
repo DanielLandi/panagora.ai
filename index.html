@@ -1,40 +1,689 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Panagora</title>
-    <style>
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            margin: 0;
-            background: #0a0a0a;
-            color: #e0e0e0;
-        }
-        .container {
-            text-align: center;
-            padding: 2rem;
-        }
-        h1 {
-            font-size: 2.5rem;
-            font-weight: 300;
-            letter-spacing: 0.15em;
-            margin-bottom: 0.5rem;
-        }
-        p {
-            color: #888;
-            font-size: 1rem;
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>pan·agora</title>
+<meta name="description" content="pan·agora, noun. A gathering place for all. From Greek πᾶν (pân), ‘all, every’ + ἀγορά (agorá), ‘gathering place, assembly’, from ἀγείρω (ageírō), ‘to gather’.">
+<meta name="theme-color" content="#f0a93b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f0a93b'/%3E%3Cpath d='M43 27 8 49v9h10l37-23z' fill='%23b8742f'/%3E%3Ccircle cx='40' cy='28' r='17' fill='%23e2402b'/%3E%3Cpath d='M28 40a17 17 0 0 0 24-24z' fill='%231f4fc4'/%3E%3C/svg%3E">
+<style>
+/* Type: subsets derived from a typeface (c) 2007 Greek Font Society, SIL Open Font License 1.1, scripts.sil.org/OFL */
+@font-face { font-family: Plateia; font-weight: 400; src: url(data:font/woff2;base64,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) format("woff2"); }
+@font-face { font-family: Plateia; font-weight: 700; src: url(data:font/woff2;base64,d09GMgABAAAAAARsAA4AAAAACCAAAAQZAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGhYbEBwgBmAAZBEQCoVghEMBNgIkAygLFgAEIAWEWgcgG3gGUVRwSki+OLCNaQ1dxJhDaBfmWic+Iy7Il8heHhEW2tc3RRQs3eylFlo1olrQdIlD2CiBCyg8WsSIKP7v5zbLHCFxL+EWXfuXmb9hJdHacuf/dOo/O6gLAyh2AGmr3LIUYiqjXrsBTuW1PL+896/AA8BJgmOe6vI/vON/rsnXovnFT/XeYWsCRdtRpOmAsvDwaEYTG9B4jqNpZz6uWvuFqTNbVEQee5JgDCgRAxEMjU2BenQqRzor1RYy+4kesYxWtnVEmC1XNPC1puax86f0obTRgg/O/WIsAJBWVaOrXgXpI5BbFQSXZBRa2CULdileCeayZFyqIXSBSNo0j7j3Gnttwq8f396JsKulr8yJX6g9xDdfMMYGZAigDSBKbT83fZcuNpPSkpFUxvISOQTCOXMErfeIoJGAf8hHAoLe2ttTQC/5rOt9AAoz5jze1JbCLZUhzDws6HsFw5Qm9FNARRwRNK2043ZgxH+MmVOE5gJeveEL2Jes42tLdfKEoE32dMefY8ZaIJAkeG/URgiaHKKAmGRRz4AS7upTuIkZAGo4h4p5RtBxL/hs/EvMxD4nBS8I+hkMWc5j5uWH0+QtMyqBGGSR4A0Pux4GsxwyYVrA8jQKZtq/bbOkmUCyvB4tTLJ8RjGFOiLoEyQ4xcyx1NIn8hP0SzJ6XmsrwUWl0QE6nY3SaqbOim87wk7TxFKEA7mzGl5PlGUx94o6BGxeuXlOW91KpRf6Ljpx/CxRAMqSMhSN1fgeISwRozd+Vm2d/sPdvN428N1YGioogkwrzTAyTPXMF70/Uq8XsrV+JykMyzZ2fy7DYSgPFpFf/Xe7YPkIiarAPHk0X08oSRZKKKsp8brv1htowMJZSs8smTrYiHhANlxNTsnPzyJthq1sHtvgX6wsB2DyeirXMQPWHsULT+R7cDrq0zlDyNeIdLvOg3Y2K5MzYGn/e71xsB4BCR0JSbcpJ3HObCZwM7m/42RAgGJYNFL4AjtmKrIqKroqqrKqYz4AAAACAATwNk5/I0Pa419fk/sNAODe/lDWeBMKjS5aRK2AQAw4AACAALgF/7eUcgOUYLQMCOARqAXgSrqCeRbBjDY1c1RTD0Ep/KuMoiPv74GIoTt5DW4NrMjSAzwSOsTUI5S+D2g5RIVt6Nj3ha5DP5hk7O9bmrrKFn++wEfEpDMgUMSUgLampoEqsBRRqWxgwedB4MrHmFTo48RBIJWJmPA5+IsOq/igisRM4WKgpa55QNXoG4NZHbBbg16IiAqopMPEqOTmmIoDCQ93egAZ/KartR1wFPAl+XgnQaq1weItqewEZRHEuGt62k1NdIS4MvHLH6OtIY4QUJ+sLn6aqTPgpsBYQ0OMWc0AdrmeaTrqZUZ0pnC0sCMD/K/ZEQIAAA==) format("woff2"); }
+@font-face { font-family: Plateia; font-weight: 400; font-style: italic; src: url(data:font/woff2;base64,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) format("woff2"); }
+
+:root { --ground: #f0a93b; --shade: #b8742f; --ink: #140e0b; color-scheme: only light; }
+* { box-sizing: border-box; margin: 0; }
+html { background: var(--ground); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  min-height: 100vh; min-height: 100svh; overflow-x: hidden;
+  display: flex; align-items: flex-end;
+  padding: 1.5rem max(clamp(1.25rem, 5vw, 7rem), env(safe-area-inset-right)) max(clamp(1.5rem, 7vh, 5.5rem), env(safe-area-inset-bottom)) max(clamp(1.25rem, 5vw, 7rem), env(safe-area-inset-left));
+  color: var(--ink); font: 400 1.25rem/1.4 Plateia, Optima, "Segoe UI", sans-serif; word-spacing: -.13em;
+}
+canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: none; touch-action: pinch-zoom; }
+.live canvas { display: block; }
+.live .still { display: none; }
+.still { position: fixed; inset: 0 0 38vh 0; width: 100%; height: 62vh; }
+main { position: relative; width: min(100%, 25.5rem); }
+h1 { font-size: clamp(4rem, 3rem + 4.2vw, 8.5rem); line-height: .95; letter-spacing: -.035em; margin: 0 0 .24em -.045em; white-space: nowrap; }
+dfn { font-style: normal; }
+h1 b { position: relative; top: .1em; }
+p + p { margin-top: .5em; }
+.sense { font-size: 1.5rem; line-height: 1.25; }
+i { padding-right: .3em; }
+.from { text-wrap: balance; }
+[lang=el] { white-space: nowrap; }
+::selection { background: var(--ink); color: var(--ground); }
+@media (min-width: 700px) and (min-height: 600px) { body { font-size: 1.375rem; } .sense { font-size: 1.75rem; } main { width: 29rem; } }
+@media (max-width: 699px) and (min-height: 461px) { h1 { font-size: min(21vw, 6.5rem); } }
+@media (min-aspect-ratio: 1/1) { .still { inset: 0 0 0 38vw; width: 62vw; height: 100%; } }
+@media (max-height: 460px) { h1 { font-size: 3.5rem; } body { font-size: 1.0625rem; } .sense { font-size: 1.25rem; } main { width: 21rem; } }
+</style>
 </head>
 <body>
-    <div class="container">
-        <h1>panagora</h1>
-        <p>apps &amp; tools by Daniel Landi</p>
-    </div>
+<svg class="still" viewBox="0 0 800 640" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+  <g fill="none" stroke="#f7bd5e" stroke-width="5">
+    <path d="M-40 520C160 470 210 330 330 330S470 420 596 236 720 60 840 90"/>
+    <path d="m90 60 74-34 34 74-74 34zm34 74 74-34 34 74-74 34zm34 74 74-34 34 74-74 34z"/>
+    <path d="M430 640c-60-60 40-90 20-20s-90 0-50-50 70 0 20 20-90-30-40-70 60 10 10 20" stroke-width="3"/>
+  </g>
+  <g fill="#b8742f">
+    <ellipse cx="528" cy="262" rx="112" ry="52" transform="rotate(-14 528 262)"/>
+    <path d="m238 250-112 30-22 44 64 26 86-20z"/>
+    <path d="M688 470 540 506l4 10 148-32z"/>
+    <path d="M740 440 610 470l3 9 129-26z"/>
+    <path d="M356 540c-20-50-150-40-150 6l22 4c4-28 96-32 108 0z"/>
+    <ellipse cx="640" cy="100" rx="82" ry="44" transform="rotate(-10 640 100)"/>
+    <ellipse cx="392" cy="112" rx="60" ry="26" transform="rotate(-12 392 112)"/>
+    <ellipse cx="420" cy="420" rx="120" ry="12" transform="rotate(-6 420 420)"/>
+  </g>
+  <path d="M555 265a58 58 0 1 1 82-82z" fill="#e2402b"/><path d="M555 265a58 58 0 0 0 82-82z" fill="#1f4fc4"/>
+  <path d="m254 330-52-20 6-74 52 22z" fill="#8a7f86"/><path d="m254 330 60-34 4-70-58 32z" fill="#c9c0bb"/><path d="m208 236 58-30 52 20-58 32z" fill="#f7efe0"/>
+  <ellipse cx="692" cy="88" rx="44" ry="35" fill="none" stroke="#8fd0d8" stroke-width="25"/><path d="M692 53a44 35 0 0 1 44 35" fill="none" stroke="#f7a8b8" stroke-width="25"/>
+  <path d="M690 478V360" stroke="#15574a" stroke-width="13"/><path d="M742 446V350" stroke="#f7a8b8" stroke-width="11"/>
+  <path d="M288 530c6-76 76-84 82 0" fill="none" stroke="#1f4fc4" stroke-width="18" stroke-linecap="round"/>
+  <ellipse cx="430" cy="82" rx="22" ry="46" transform="rotate(28 430 82)" fill="#15574a"/>
+  <g fill="#2a1d2e"><circle cx="522" cy="396" r="15"/><circle cx="494" cy="402" r="11"/><circle cx="470" cy="398" r="12"/><circle cx="445" cy="406" r="11" fill="#e2402b"/><circle cx="421" cy="404" r="12"/><circle cx="397" cy="412" r="10"/></g>
+</svg>
+<canvas id="ground" aria-hidden="true"></canvas>
+<main>
+  <h1><dfn>pan<b>·</b>agora</dfn></h1>
+  <p class="sense"><i>noun</i> A gathering place for all.</p>
+  <p class="from">From Greek <span lang="el">πᾶν</span> (<em lang="el-Latn">pân</em>), ‘all, every’ + <span lang="el">ἀγορά</span> (<em lang="el-Latn">agorá</em>), ‘gathering place, assembly’, from <span lang="el">ἀγείρω</span> (<em lang="el-Latn">ageírō</em>), ‘to gather’.</p>
+</main>
+<script>
+(() => {
+'use strict';
+const canvas = document.getElementById('ground'), copy = document.querySelector('main'), root = document.documentElement;
+const gl = canvas.getContext('webgl2', { antialias: true, alpha: false, powerPreference: 'low-power' });
+if (!gl) return; // the inline still stays
+
+/* ---------- palette ---------- */
+const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
+const PAINT = ['#f7efe0', '#e2402b', '#1f4fc4', '#15574a', '#f7a8b8', '#2a1d2e', '#8fd0d8'].map(rgb);
+const DARK = PAINT[5];
+const GROUND = ['#f0a93b', '#f09c43', '#efb545'].map(rgb), SHADE = [.767, .686, .797];
+
+/* ---------- maths ---------- */
+const { PI, sin, cos, abs, min, max, hypot, atan2, sqrt, exp, floor, round, random } = Math, TAU = PI * 2;
+const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
+const mix = (a, b, t) => a + (b - a) * t;
+const ease = t => t * t * (3 - 2 * t);
+const wrap = a => a - TAU * floor((a + PI) / TAU);
+const rnd = (a, b) => a + random() * (b - a);
+const pick = n => floor(random() * n);
+const bell = () => (random() + random() + random() - 1.5) / 1.5;
+const spin = (x, y, z, a) => { const s = sin(a / 2); return [x * s, y * s, z * s, cos(a / 2)]; };
+const mul = (a, b) => [
+  a[3] * b[0] + a[0] * b[3] + a[1] * b[2] - a[2] * b[1],
+  a[3] * b[1] - a[0] * b[2] + a[1] * b[3] + a[2] * b[0],
+  a[3] * b[2] + a[0] * b[1] - a[1] * b[0] + a[2] * b[3],
+  a[3] * b[3] - a[0] * b[0] - a[1] * b[1] - a[2] * b[2]];
+const yaw = a => spin(0, 1, 0, -a);
+const FLAT = [0, 0, 0, 1], TIP = spin(1, 0, 0, PI / 2), LAY = spin(0, 0, 1, -PI / 2);
+
+/* ---------- solids: [vertices (position, normal), indices] ---------- */
+// profile of [radius, height, edge]; edge 1 / -1 takes its normal from the next / previous segment only
+function lathe(pts, n) {
+  const v = [], ix = [], m = pts.length;
+  pts.forEach((a, i) => {
+    const p = a[2] === 1 ? a : pts[max(0, i - 1)], q = a[2] === -1 ? a : pts[min(m - 1, i + 1)];
+    const tx = q[0] - p[0], ty = q[1] - p[1], l = hypot(tx, ty) || 1;
+    for (let j = 0; j <= n; j++) {
+      const c = cos(j / n * TAU), s = sin(j / n * TAU);
+      v.push(a[0] * c, a[1], a[0] * s, ty / l * c, -tx / l, ty / l * s);
+    }
+  });
+  weave(ix, m - 1, n);
+  return [v, ix];
+}
+function hoop(tube, arc, n, k) {
+  const v = [], ix = [];
+  for (let i = 0; i <= n; i++) for (let j = 0; j <= k; j++) {
+    const a = i / n * arc, b = j / k * TAU, c = cos(b), r = 1 + tube * c;
+    v.push(r * cos(a), r * sin(a), tube * sin(b), c * cos(a), c * sin(a), sin(b));
+  }
+  weave(ix, n, k);
+  return [v, ix];
+}
+function weave(ix, m, n) {
+  for (let i = 0; i < m; i++) for (let j = 0; j < n; j++) { const a = i * (n + 1) + j, b = a + n + 1; ix.push(a, b, a + 1, a + 1, b, b + 1); }
+}
+function block(k) { // unit cube with chamfered edges
+  const v = [], ix = [], S = [-1, 1];
+  const face = (pts, n) => {
+    const o = v.length / 6, l = hypot(...n);
+    pts.forEach(p => v.push(...p, ...n.map(c => c / l)));
+    for (let i = 2; i < pts.length; i++) ix.push(o, o + i - 1, o + i);
+  };
+  const at = (a, s) => s.map((c, i) => (i === a ? c : c * k));
+  for (let a = 0; a < 3; a++) {
+    const b = (a + 1) % 3, c = (a + 2) % 3, s = (x, y, z) => { const r = []; r[a] = x; r[b] = y; r[c] = z; return r; };
+    for (const x of S) face([[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([y, z]) => at(a, s(x, y, z))), s(x, 0, 0));
+    for (const x of S) for (const y of S) face([at(a, s(x, y, -1)), at(a, s(x, y, 1)), at(b, s(x, y, 1)), at(b, s(x, y, -1))], s(x, y, 0));
+  }
+  for (const x of S) for (const y of S) for (const z of S) face([0, 1, 2].map(a => at(a, [x, y, z])), [x, y, z]);
+  return [v, ix];
+}
+const arc = (n, f) => Array.from({ length: n + 1 }, (_, i) => f(i / n));
+const SOLIDS = { // [geometry, axis along which the second colour is laid]
+  ball: [lathe(arc(24, t => [sin(t * PI), -cos(t * PI)]), 40), [1, 0, 0]],
+  box: [block(.945), [0, 1, 0]],
+  disc: [lathe([[0, -1, 1], [.95, -1, -1], [.95, -1, 1], [1, -.6, -1], [1, -.6, 1], [1, .6, -1], [1, .6, 1], [.95, 1, -1], [.95, 1, 1], [0, 1, -1]], 60), [1, 0, 0]],
+  ring: [hoop(.3, TAU, 60, 20), [1, 0, 0]],
+  arch: [hoop(.2, PI, 44, 18), [1, 0, 0]],
+  cone: [lathe([[0, 0, 1], [.6, .92, -1], ...arc(6, t => [.6 - .05 * (1 - cos(t * PI / 2)), .92 + .05 * sin(t * PI / 2)]), [.55, .97, 1], [0, 1.0, -1]], 44), [1, 0, 0]],
+  rod: [lathe([[1, 0, 1], [1, .985, -1], [1, .985, 1], [.8, 1, -1], [.8, 1, 1], [0, 1, -1]], 24), [0, 1, 0]],
+  dart: [lathe([[0, -1, 1], [.2, -.1], [.15, .3], [0, 1, -1]], 6), [0, 1, 0]]
+};
+
+/* ---------- shaders ---------- */
+const INSTANCE = `
+layout(location=0) in vec3 aPos; layout(location=1) in vec3 aNor;
+layout(location=2) in vec4 iPos; layout(location=3) in vec4 iRot; layout(location=4) in vec3 iSize;
+layout(location=5) in vec3 iColA; layout(location=6) in vec3 iColB;
+vec3 turn(vec4 q, vec3 v) { return v + 2. * cross(q.xyz, cross(q.xyz, v) + q.w * v); }`;
+const SUN = `
+uniform highp sampler2D uDepth; uniform highp sampler2DShadow uShadow;
+uniform mat4 uLight; uniform vec4 uTexel; uniform vec3 uSun; uniform int uTaps;
+float grain(vec2 p) { return fract(52.9829189 * fract(dot(p, vec2(.06711056, .00583715)))); }
+vec2 leaf(int i, int n, float r) { float f = sqrt((float(i) + .5) / float(n)), t = float(i) * 2.399963 + r; return vec2(cos(t), sin(t)) * f; }
+// 1 in the light, 0 in shadow; the edge softens with distance from whatever casts it
+float sunlit(vec3 p, vec3 n) {
+  vec3 c = (uLight * vec4(p + n * .03, 1.)).xyz * .5 + .5;
+  float z = c.z - .0006, r = grain(gl_FragCoord.xy) * 6.2832, sum = 0., hits = 0.;
+  for (int i = 0; i < 8; i++) { float d = texture(uDepth, c.xy + leaf(i, 8, r) * uTexel.xy * .36).r; if (d < z) { sum += d; hits += 1.; } }
+  if (hits < .5) return 1.;
+  float blur = clamp((z - sum / hits) * uTexel.z * .045, .022, .36), lit = 0.;
+  for (int i = 0; i < uTaps; i++) lit += texture(uShadow, vec3(c.xy + leaf(i, uTaps, r) * uTexel.xy * blur, z));
+  return lit / float(uTaps);
+}`;
+function program(vs, fs) {
+  const p = gl.createProgram(), u = {};
+  for (const [type, src] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, '#version 300 es\nprecision highp float;\n' + src);
+    gl.compileShader(s);
+    gl.attachShader(p, s);
+  }
+  gl.linkProgram(p);
+  if (!gl.getProgramParameter(p, gl.LINK_STATUS)) return null;
+  for (let i = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i--;) { const n = gl.getActiveUniform(p, i).name; u[n.replace('[0]', '')] = gl.getUniformLocation(p, n); }
+  return { p, u };
+}
+const PASS = {
+  solid: program(INSTANCE + `
+uniform mat4 uView; uniform vec3 uAxis; out vec3 vPos, vNor, vA, vB; out float vT, vCut;
+void main() {
+  vPos = turn(iRot, aPos * iSize) + iPos.xyz; vNor = turn(iRot, aNor / iSize);
+  vA = iColA; vB = iColB; vT = dot(aPos, uAxis); vCut = iPos.w;
+  gl_Position = uView * vec4(vPos, 1.);
+}`, `
+in vec3 vPos, vNor, vA, vB; in float vT, vCut; out vec4 o; uniform vec3 uGround;` + SUN + `
+void main() {
+  vec3 n = normalize(vNor); float f = max(fwidth(vT), 1e-4), d = dot(n, uSun);
+  vec3 c = mix(vA, vB, smoothstep(-f, f, vT - vCut));
+  float lit = d > 0. ? sunlit(vPos, n) * smoothstep(0., .25, d) : 0.;
+  vec3 dim = c * mix(vec3(.50, .47, .60), vec3(.66, .62, .72), n.y * .5 + .5) + uGround * .1 * (1. - n.y * .6);
+  vec3 bright = c * (.8 + .3 * d) + vec3(.05, .035, 0.);
+  o = vec4(mix(dim, bright, lit) + (grain(gl_FragCoord.xy + 7.) - .5) * .018, 1.);
+}`),
+  depth: program(INSTANCE + `
+uniform mat4 uLight; void main() { gl_Position = uLight * vec4(turn(iRot, aPos * iSize) + iPos.xyz, 1.); }`, `void main() {}`),
+  ground: program(`
+layout(location=0) in vec2 a; uniform mat4 uView; uniform vec2 uHalf; out vec3 vPos; out vec2 vUv;
+void main() { vPos = vec3(a.x * uHalf.x, 0., a.y * uHalf.y); vUv = a * .5 + .5; gl_Position = uView * vec4(vPos, 1.); }`, `
+in vec3 vPos; in vec2 vUv; out vec4 o;
+uniform vec3 uGround, uShade; uniform sampler2D uTrace; uniform vec2 uStep; uniform vec4 uWave[8];` + SUN + `
+void main() {
+  float lit = sunlit(vPos, vec3(0., 1., 0.)), h = texture(uTrace, vUv).r, w = 0.;
+  vec2 dx = vec2(uStep.x, 0.), dy = vec2(0., uStep.y);
+  vec2 slope = vec2(texture(uTrace, vUv + dx).r - texture(uTrace, vUv - dx).r, texture(uTrace, vUv + dy).r - texture(uTrace, vUv - dy).r);
+  for (int i = 0; i < 8; i++) if (uWave[i].w > 0.) w += uWave[i].w * smoothstep(.1, 0., abs(length(vPos.xz - uWave[i].xy) - uWave[i].z));
+  vec3 c = mix(uShade, uGround, lit);
+  c = mix(c, c * 1.12 + .05, clamp(h * .5 + w * .5, 0., 1.) * mix(.5, 1., lit));
+  c *= 1. + clamp(dot(slope, normalize(uSun.xz)), -.5, .5) * .24 * mix(.3, 1., lit);
+  o = vec4(c + (grain(gl_FragCoord.xy) - .5) * .02, 1.);
+}`),
+  stroke: program(`
+layout(location=0) in vec2 a; layout(location=1) in vec4 s; layout(location=2) in vec2 k;
+uniform vec2 uHalf; out vec2 vP; out float vL, vW, vI;
+void main() {
+  vec2 d = s.zw - s.xy; vL = length(d); d = vL > 1e-5 ? d / vL : vec2(1., 0.); vW = k.x; vI = k.y;
+  vP = vec2(a.x > 0. ? vL + vW : -vW, a.y * vW);
+  gl_Position = vec4((s.xy + d * vP.x + vec2(-d.y, d.x) * vP.y) / uHalf, 0., 1.);
+}`, `
+in vec2 vP; in float vL, vW, vI; out vec4 o;
+void main() { o = vec4(vI * smoothstep(1., .35, length(vec2(vP.x - clamp(vP.x, 0., vL), vP.y)) / vW)); }`),
+  wear: program(`layout(location=0) in vec2 a; void main() { gl_Position = vec4(a, 0., 1.); }`, `out vec4 o; uniform float uBy; void main() { o = vec4(uBy); }`)
+};
+if (Object.values(PASS).some(p => !p)) return;
+
+/* ---------- buffers ---------- */
+const STRIDE = 17, ROOM = 420, solids = {};
+const quad = gl.createBuffer();
+gl.bindBuffer(gl.ARRAY_BUFFER, quad);
+gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+const attr = (i, n, stride, offset, each) => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, n, gl.FLOAT, false, stride * 4, offset * 4); if (each) gl.vertexAttribDivisor(i, 1); };
+for (const k in SOLIDS) {
+  const [[v, ix], axis] = SOLIDS[k], vao = gl.createVertexArray(), buf = gl.createBuffer(), data = new Float32Array(STRIDE * ROOM);
+  gl.bindVertexArray(vao);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(v), gl.STATIC_DRAW);
+  attr(0, 3, 6, 0); attr(1, 3, 6, 3);
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(ix), gl.STATIC_DRAW);
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, data.byteLength, gl.DYNAMIC_DRAW);
+  attr(2, 4, STRIDE, 0, 1); attr(3, 4, STRIDE, 4, 1); attr(4, 3, STRIDE, 8, 1); attr(5, 3, STRIDE, 11, 1); attr(6, 3, STRIDE, 14, 1);
+  solids[k] = { vao, buf, data, axis, count: ix.length, n: 0 };
+}
+const plane = gl.createVertexArray();
+gl.bindVertexArray(plane); gl.bindBuffer(gl.ARRAY_BUFFER, quad); attr(0, 2, 2, 0);
+const STROKES = 1500, strokes = new Float32Array(STROKES * 6), strokeBuf = gl.createBuffer(), strokeVao = gl.createVertexArray();
+let strokeN = 0;
+gl.bindVertexArray(strokeVao); gl.bindBuffer(gl.ARRAY_BUFFER, quad); attr(0, 2, 2, 0);
+gl.bindBuffer(gl.ARRAY_BUFFER, strokeBuf); gl.bufferData(gl.ARRAY_BUFFER, strokes.byteLength, gl.DYNAMIC_DRAW); attr(1, 4, 6, 0, 1); attr(2, 2, 6, 4, 1);
+gl.bindVertexArray(null);
+
+const MAP = innerWidth * innerHeight < 5e5 ? 1024 : 2048, depthTex = gl.createTexture(), depthFb = gl.createFramebuffer();
+gl.bindTexture(gl.TEXTURE_2D, depthTex);
+gl.texStorage2D(gl.TEXTURE_2D, 1, gl.DEPTH_COMPONENT24, MAP, MAP);
+const [asDepth, asShadow] = [gl.NEAREST, gl.LINEAR].map(f => {
+  const s = gl.createSampler();
+  gl.samplerParameteri(s, gl.TEXTURE_MIN_FILTER, f); gl.samplerParameteri(s, gl.TEXTURE_MAG_FILTER, f);
+  gl.samplerParameteri(s, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.samplerParameteri(s, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  return s;
+});
+gl.samplerParameteri(asShadow, gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE);
+gl.bindFramebuffer(gl.FRAMEBUFFER, depthFb);
+gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, depthTex, 0);
+gl.drawBuffers([gl.NONE]); gl.readBuffer(gl.NONE);
+
+/* ---------- layout: x to the right, z towards the viewer, y up; one unit is U css pixels ---------- */
+const LEAN = .62, FORE = cos(LEAN), RISE = sin(LEAN);
+const mid = { x: 0, z: 0 };
+let W = 0, H = 0, U = 1, HX = 1, HZ = 1, view, words, trace = null, quality = 1, taps = 14;
+function layout() {
+  const oldX = HX, oldZ = HZ, old = trace;
+  W = root.clientWidth; H = innerHeight;
+  const dpr = min(devicePixelRatio || 1, W < 700 ? 2 : 1.75), density = max(min(1, dpr), min(dpr, sqrt(5e6 / (W * H))) * quality);
+  canvas.width = round(W * density); canvas.height = round(H * density);
+  U = clamp(sqrt(W * H) * .0305, 21.5, 50); HX = W / 2 / U; HZ = H / 2 / U / FORE;
+  view = new Float32Array([1 / HX, 0, 0, 0, 0, RISE * U * 2 / H, -FORE / 60, 0, 0, -1 / HZ, -RISE / 60, 0, 0, 0, 0, 1]);
+  // space taken by the text, on the ground
+  let x0 = 1e9, z0 = 1e9, x1 = -1e9, z1 = -1e9;
+  for (const e of copy.children) { const b = e.getBoundingClientRect(); x0 = min(x0, b.left); z0 = min(z0, b.top); x1 = max(x1, b.right); z1 = max(z1, b.bottom); }
+  words = { x0: (x0 - W / 2) / U, x1: (x1 - W / 2) / U, z0: (z0 - H / 2) / U / FORE, z1: (z1 - H / 2) / U / FORE };
+  if (W > H) { mid.x = HX * .16; mid.z = -HZ * .08; } else { mid.x = 0; mid.z = (words.z0 - HZ) / 2; }
+  // the traced surface; what was already drawn stays where it was
+  const w = min(2048, W), h = min(2048, H);
+  if (old && old.w === w && old.h === h) return;
+  trace = { w, h, tex: gl.createTexture(), fb: gl.createFramebuffer() };
+  gl.bindTexture(gl.TEXTURE_2D, trace.tex);
+  gl.texStorage2D(gl.TEXTURE_2D, 1, gl.R8, w, h);
+  for (const k of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, k, gl.LINEAR);
+  for (const k of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, trace.fb);
+  gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, trace.tex, 0);
+  gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT);
+  if (old) {
+    const a = oldX / HX * w / 2, b = oldZ / HZ * h / 2;
+    gl.bindFramebuffer(gl.READ_FRAMEBUFFER, old.fb);
+    gl.blitFramebuffer(0, 0, old.w, old.h, round(w / 2 - a), round(h / 2 - b), round(w / 2 + a), round(h / 2 + b), gl.COLOR_BUFFER_BIT, gl.LINEAR);
+    gl.deleteFramebuffer(old.fb); gl.deleteTexture(old.tex);
+  }
+}
+
+// signed distance from the text and the direction away from it, allowing for apparent height
+function clear(x, z, r, h) {
+  const x0 = words.x0 - r, x1 = words.x1 + r, z0 = words.z0 - r, z1 = words.z1 + r + h * RISE / FORE;
+  const cx = (x0 + x1) / 2, cz = (z0 + z1) / 2, px = abs(x - cx) - (x1 - x0) / 2, pz = abs(z - cz) - (z1 - z0) / 2, sx = x < cx ? -1 : 1, sz = z < cz ? -1 : 1;
+  if (px > 0 && pz > 0) { const d = hypot(px, pz); return [d, sx * px / d, sz * pz / d]; }
+  if (px > 0 || pz > 0) return px > pz ? [px, sx, 0] : [pz, 0, sz];
+  return z0 - z > x - x1 ? [z0 - z, 0, -1] : [x - x1, 1, 0]; // inside: leave upwards or to the right
+}
+const open = (ax, az, bx, bz) => { for (let i = 1; i < 12; i++) if (clear(mix(ax, bx, i / 12), mix(az, bz, i / 12), .8, 2)[0] < 0) return false; return true; };
+function edge(m) {
+  for (let i = 0; i < 40; i++) {
+    let u = random() * 4 * (HX + HZ), x, z;
+    if (u < 2 * HX) { x = u - HX; z = -HZ - m; }
+    else if ((u -= 2 * HX) < 2 * HX) { x = u - HX; z = HZ + m * 1.7; }
+    else if ((u -= 2 * HX) < 2 * HZ) { x = -HX - m; z = u - HZ; }
+    else { x = HX + m; z = u - 3 * HZ; }
+    if (open(x, z, mid.x, mid.z)) return [x, z];
+  }
+  return [mid.x, -HZ - m];
+}
+function spot() {
+  for (let i = 0; i < 20; i++) { const x = mid.x + bell() * HX * .8, z = mid.z + bell() * HZ * .74; if (clear(x, z, 1.6, 2)[0] > 0 && abs(x) < HX - 1 && z > .8 - HZ) return [x, z]; }
+  return [mid.x, mid.z];
+}
+
+/* ---------- traces ---------- */
+const mark = (x0, z0, x1, z1, w, i) => { if (strokeN < STROKES) strokes.set([x0, z0, x1, z1, w, i], strokeN++ * 6); };
+const loop = (x, z, r, w, i) => { for (let j = 0; j < 28; j++) { const a = j / 28 * TAU, b = (j + 1) / 28 * TAU; mark(x + r * cos(a), z + r * sin(a), x + r * cos(b), z + r * sin(b), w, i); } };
+
+/* ---------- kinds ---------- */
+// n: how many on a middling screen; beat: 0 flows, 1 goes by fits and starts; to: how far the second colour spreads
+const big = () => (random() < .2 ? rnd(1.35, 1.7) : 1);
+const KINDS = {
+  ball: { n: 5, beat: 0, make(e) { e.r = rnd(.5, .95) * big(); e.h = e.r * 2; e.v = rnd(1.1, 1.9); e.q = mul(spin(1, 0, 0, rnd(0, TAU)), spin(0, 0, 1, rnd(0, TAU))); e.to = pick(2) ? 0 : .3; } },
+  box: { n: 6, beat: 1, make(e) { const a = rnd(.42, .62) * big(), b = pick(2) ? a : a * rnd(1.7, 2.3); e.size = [a, b, a]; e.d = [a, b, a]; e.lift = b; e.r = max(a, b) * 1.2; e.h = 2 * b; e.yaw = rnd(0, TAU); e.q = FLAT; e.p = -random(); e.to = b > a ? .1 : .3; } },
+  disc: { n: 4, beat: .1, make(e) { e.r = rnd(.8, 1.25) * big(); e.h = e.r * 2; e.v = rnd(1.9, 2.7); e.w = 0; e.a = rnd(0, TAU); e.thick = rnd(.09, .15); e.to = rnd(-.1, .4); } },
+  ring: { n: 4, beat: .7, make(e) { e.R = rnd(.7, 1.05) * big(); e.r = e.R * 1.35; e.h = .8; e.p = random(); e.v = 0; e.to = rnd(.2, .6); } },
+  arch: { n: 4, beat: .5, make(e) { e.R = rnd(.75, 1.1) * big(); e.r = e.R * 1.2; e.h = e.R * 1.2; e.b = rnd(0, TAU); e.side = 1; e.p = -random(); e.foot = null; e.lift = 0; e.flip = 1; e.to = rnd(-.2, .5); } },
+  cone: { n: 4, beat: 0, make(e) { e.R = rnd(1, 1.5) * big(); e.r = e.R * .72; e.h = e.R * 1.2; e.v = rnd(.5, .9); e.a = rnd(0, TAU); e.w = rnd(1.5, 2.4) * (pick(2) ? 1 : -1); e.to = 0; e.tx = null; } },
+  file: { n: 2, beat: .2, make(e) { e.r = .55; e.h = 1; e.v = rnd(1.2, 1.6); e.n = 9 + pick(7); e.bead = rnd(.24, .34); e.tx = null; } },
+  rod: { n: 4, beat: 1, make(e) { e.r = .45; e.R = rnd(.1, .19); e.h = rnd(2.4, 4); e.to = .7; } },
+  flock: { n: 1, beat: 0, make(e) { e.r = 1; e.h = 2.4; e.v = rnd(2.3, 2.9); e.n = floor(clamp(HX * HZ * .17, 26, 60)); } }
+};
+let T = 0, all = [], waves = [], bag = [];
+const paint = () => { if (!bag.length) bag = [...PAINT].sort(() => random() - .5); return bag.pop(); };
+const buried = o => o.k === 'rod' && o.g < 0;
+
+function enter(e, inside) {
+  const K = KINDS[e.k];
+  e.A = e.B = e.k === 'flock' ? [DARK, PAINT[0], PAINT[2]][pick(3)] : paint();
+  e.cut = 1.05; e.next = null; e.beat = e.own = K.beat; e.y = e.vy = 0; e.wait = rnd(0, 2); e.seed = rnd(0, 99); e.age = 0; e.stay = rnd(14, 46); e.out = false;
+  K.make(e);
+  e.goal = spot();
+  [e.x, e.z] = inside ? spot() : edge(2.6);
+  e.hd = atan2(e.goal[1] - e.z, e.goal[0] - e.x);
+  if (e.k === 'rod') { [e.x, e.z] = spot(); e.g = -rnd(0, 4); e.hold = rnd(5, 12); }
+  if (e.k === 'file') e.m = arc(e.n - 1, t => { const i = t * (e.n - 1); return { x: e.x - cos(e.hd) * i * e.bead * 2, z: e.z - sin(e.hd) * i * e.bead * 2, y: 0, vy: 0, c: e.A, r: e.bead * (i ? rnd(.72, 1) : 1.15) }; });
+  if (e.k === 'flock') e.m = arc(e.n - 1, () => ({ x: e.x + bell() * 2, z: e.z + bell() * 2, y: 1.7, vx: cos(e.hd) * e.v, vz: sin(e.hd) * e.v, c: e.A, o: rnd(0, TAU) }));
+}
+
+/* ---------- steering ---------- */
+const touch = { x: 0, z: 0, tx: 0, tz: 0, k: 0, until: 0 };
+function want(e) {
+  const gx = e.goal[0] - e.x, gz = e.goal[1] - e.z, d = hypot(gx, gz) || 1;
+  if (!e.out && d < 1.4) e.goal = spot();
+  if (!e.out && e.age > e.stay) { e.out = true; e.goal = edge(5); }
+  const drift = (sin(T * .37 + e.seed) + sin(T * .83 + e.seed * 3.1) * .6) * .55;
+  let x = (gx - gz * drift) / d, z = (gz + gx * drift) / d;
+  for (const o of all) {
+    if (o === e || buried(o)) continue;
+    const ax = e.x - o.x, az = e.z - o.z, l = hypot(ax, az) || .01, gap = l - e.r - o.r;
+    if (gap < 1.1) { const f = (1.1 - gap) * (e.k === 'flock' || o.k === 'flock' ? .1 : 1.3) / l; x += (ax - az * .5) * f; z += (az + ax * .5) * f; }
+  }
+  const c = clear(e.x, e.z, e.r, e.h);
+  if (c[0] < 2) { x += c[1] * (2 - c[0]) * 1.1; z += c[2] * (2 - c[0]) * 1.1; }
+  if (touch.k > .05) {
+    const ax = touch.x - e.x, az = touch.z - e.z, l = hypot(ax, az) || 1;
+    if (l < 6.5) { const f = (l < e.r + 1.5 ? -1.6 : .75) * touch.k / l; x += ax * f; z += az * f; }
+  }
+  return [x, z];
+}
+const vacant = (e, x, z) => clear(x, z, e.r, e.h)[0] >= 0 && all.every(o => {
+  if (o === e || o.k === 'flock' || buried(o)) return true;
+  const n = hypot(o.x - x, o.z - z);
+  return n > o.r + e.r || n > hypot(o.x - e.x, o.z - e.z);
+});
+const tempo = e => mix(1, .12 + 1.5 * max(0, sin(T * 2.6 + e.seed)) ** 2, e.beat);
+function steer(e, rate, dt) { const w = want(e), s = clamp(wrap(atan2(w[1], w[0]) - e.hd) * 2.2, -rate, rate); e.hd += s * dt; return s; }
+function glide(e, a, v, dt) { // move, then make room
+  e.x += cos(a) * v * dt; e.z += sin(a) * v * dt;
+  if (e.k !== 'flock') for (const o of all) {
+    if (o === e || o.k === 'flock' || buried(o)) continue;
+    const dx = e.x - o.x, dz = e.z - o.z, l = hypot(dx, dz) || .01, over = e.r + o.r - l;
+    if (over > 0) { e.x += dx / l * over * .2; e.z += dz / l * over * .2; }
+  }
+  const c = clear(e.x, e.z, e.r, e.h);
+  if (c[0] < 0) { e.x -= c[1] * c[0]; e.z -= c[2] * c[0]; }
+}
+function fall(o, dt) { if (o.y > 0 || o.vy > 0) { o.vy -= 11 * dt; o.y = max(0, o.y + o.vy * dt); if (!o.y) o.vy = 0; } }
+
+const MOVE = {
+  ball(e, dt) {
+    const x = e.x, z = e.z;
+    steer(e, 1.5, dt); glide(e, e.hd, e.v * tempo(e), dt);
+    const dx = e.x - x, dz = e.z - z, l = hypot(dx, dz);
+    if (l > 1e-6) e.q = mul(spin(dz / l, 0, -dx / l, l / e.r), e.q);
+    mark(x, z, e.x, e.z, .13 * e.r + .05, .55);
+  },
+  box(e, dt) { // tips over one edge at a time
+    const c = cos(e.yaw), s = sin(e.yaw);
+    if (e.p < 0 && (e.p += dt) >= 0) {
+      const w = want(e), l = hypot(...w) || 1;
+      let best = -9;
+      e.go = null;
+      for (const [i, g] of [[0, 1], [0, -1], [2, 1], [2, -1]]) {
+        const dx = (i ? -s : c) * g, dz = (i ? c : s) * g, reach = e.d[i] + e.d[1], score = (dx * w[0] + dz * w[1]) / l + rnd(0, .55);
+        if (score > best && vacant(e, e.x + dx * reach, e.z + dz * reach)) { best = score; e.go = [i, g, dx, dz, e.x + dx * e.d[i], e.z + dz * e.d[i], e.q]; }
+      }
+      e.p = e.go ? 0 : -.3;
+    }
+    if (e.p < 0) return;
+    const [i, g, dx, dz, fx, fz, q] = e.go, d = e.d[i], h = e.d[1];
+    e.p += dt / (.34 + .22 * h);
+    const u = min(1, e.p), t = (u * .45 + u * u * u * .55) * PI / 2, k = h * sin(t) - d * cos(t);
+    e.x = fx + dx * k; e.z = fz + dz * k; e.lift = d * sin(t) + h * cos(t);
+    e.q = mul(i ? spin(1, 0, 0, t * g) : spin(0, 0, 1, -t * g), q);
+    if (u < 1) return;
+    e.d[i] = h; e.d[1] = d; e.h = 2 * d; e.p = -mix(.05, .75, e.beat) * rnd(.5, 1.3) - .02;
+    const [a, , b] = e.d, at = [[-a, -b], [a, -b], [a, b], [-a, b]].map(([x, z]) => [e.x + c * x - s * z, e.z + s * x + c * z]);
+    at.forEach((p, j) => mark(...p, ...at[(j + 1) % 4], .07, .7));
+  },
+  disc(e, dt) { // rolls on its rim, leaning into the turn
+    const x = e.x, z = e.z, v = e.v * tempo(e);
+    e.w += (steer(e, .95, dt) - e.w) * min(1, dt * 3);
+    glide(e, e.hd, v, dt); e.a += v * dt / e.r;
+    mark(x, z, e.x, e.z, .07, .8);
+  },
+  ring(e, dt) { // contracts, coasts, and sends a wave outwards
+    steer(e, 1.4, dt);
+    if ((e.p += dt / mix(1.6, 2.7, e.beat)) >= 1) {
+      e.p -= 1; e.v = 2.3;
+      if (abs(e.x) < HX && abs(e.z) < HZ) { waves.push({ x: e.x, z: e.z, r: e.R * .8, by: e }); loop(e.x, e.z, e.R * 1.1, .07, .55); }
+    }
+    e.v *= exp(-1.5 * dt); glide(e, e.hd, e.v, dt);
+  },
+  arch(e, dt) { // swings around one foot, then the other
+    if (!e.foot) e.foot = [e.x - cos(e.b) * e.R, e.z - sin(e.b) * e.R];
+    const [fx, fz] = e.foot;
+    if (e.p < 0 && (e.p += dt) >= 0) {
+      const w = want(e), a = atan2(w[1], w[0]), t = [a + e.side * .5, a - e.side * .5, a, a + e.side * 1.2].find(t => vacant(e, fx + cos(t) * e.R, fz + sin(t) * e.R));
+      if (t === undefined) e.p = -.4;
+      else {
+        let d = wrap(t - e.b);
+        if (abs(d) > 2.4) d = -e.side * (d * e.side < 0 ? abs(d) : TAU - abs(d));
+        e.p = 0; e.go = [e.b, d, .35 + abs(d) * .32]; e.side *= -1;
+      }
+    }
+    e.lift = 0;
+    if (e.p >= 0) {
+      const [b, d, time] = e.go, u = min(1, e.p += dt / time);
+      e.b = b + d * ease(u); e.lift = .17 * sin(u * PI);
+      if (u === 1) { e.foot = [fx + cos(e.b) * e.R * 2, fz + sin(e.b) * e.R * 2]; e.b += PI; e.flip *= -1; e.p = -mix(.04, .5, e.beat) * rnd(.6, 1.4); loop(...e.foot, e.R * .12, .1, .8); }
+    }
+    e.x = e.foot[0] + cos(e.b) * e.R * cos(e.lift); e.z = e.foot[1] + sin(e.b) * e.R * cos(e.lift);
+  },
+  cone(e, dt) { // whirls on its point
+    steer(e, 1.2, dt); glide(e, e.hd, e.v * tempo(e), dt); e.a += e.w * dt;
+    const x = e.x + cos(e.a) * .42 * e.R, z = e.z + sin(e.a) * .42 * e.R;
+    if (e.tx !== null && hypot(x - e.tx, z - e.tz) < 1) mark(e.tx, e.tz, x, z, .06, .75);
+    e.tx = x; e.tz = z;
+  },
+  file(e, dt) {
+    steer(e, 1.7, dt); glide(e, e.hd + sin(T * 1.7 + e.seed) * .75, e.v * tempo(e), dt);
+    let p = null;
+    for (const m of e.m) {
+      if (p) { const dx = m.x - p.x, dz = m.z - p.z, l = hypot(dx, dz) || 1, g = (m.r + p.r) * 1.04; m.x = p.x + dx / l * g; m.z = p.z + dz / l * g; }
+      else { m.x = e.x; m.z = e.z; }
+      if (p) for (const o of all) { // drape around whatever stands in the way
+        if (o.m || buried(o)) continue;
+        const dx = m.x - o.x, dz = m.z - o.z, l = hypot(dx, dz) || .01, over = o.r * .8 + m.r * .5 - l;
+        if (over > 0) { m.x += dx / l * over * .3; m.z += dz / l * over * .3; }
+      }
+      fall(m, dt); p = m;
+    }
+    if (e.tx === null || hypot(p.x - e.tx, p.z - e.tz) > .42) { e.tx = p.x; e.tz = p.z; mark(p.x, p.z, p.x, p.z, .12, .75); }
+  },
+  rod(e, dt) { // never travels: sinks here, rises there
+    if ((e.g += dt) < e.hold + 3) return;
+    loop(e.x, e.z, e.R * 1.6, .1, .8);
+    if (e.age > e.stay) enter(e);
+    else for (let i = 0; i < 12; i++) { const s = spot(); if (vacant(e, ...s)) { [e.x, e.z] = s; break; } }
+    e.g = -rnd(.5, 3); e.hold = rnd(5, 12);
+  },
+  flock(e, dt) {
+    steer(e, 1.1, dt); glide(e, e.hd, e.v, dt);
+    const tall = all.filter(o => o.h > 1.6 && o !== e && !buried(o));
+    for (const m of e.m) {
+      let ax = (e.x - m.x) * .9 + sin(T * 2.1 + m.o) * 1.6, az = (e.z - m.z) * .9 + cos(T * 1.7 + m.o * 2) * 1.6, vx = 0, vz = 0, n = 0;
+      for (const o of e.m) {
+        const dx = m.x - o.x, dz = m.z - o.z, d = dx * dx + dz * dz;
+        if (o === m || d > 2.2) continue;
+        vx += o.vx; vz += o.vz; n++;
+        if (d < .5) { ax += dx / (d + .05) * .9; az += dz / (d + .05) * .9; }
+      }
+      if (n) { ax += (vx / n - m.vx) * 1.6; az += (vz / n - m.vz) * 1.6; }
+      for (const o of tall) { const dx = m.x - o.x, dz = m.z - o.z, d = hypot(dx, dz) || .01; if (d < o.r + .6) { ax += dx / d * 9; az += dz / d * 9; } }
+      const c = clear(m.x, m.z, .5, 2.9);
+      if (c[0] < 1.6) { ax += c[1] * (1.6 - c[0]) * 9; az += c[2] * (1.6 - c[0]) * 9; }
+      m.vx += ax * dt; m.vz += az * dt;
+      const s = hypot(m.vx, m.vz) || 1, k = clamp(s, e.v * .75, e.v * 1.5) / s;
+      m.vx *= k; m.vz *= k; m.x += m.vx * dt; m.z += m.vz * dt;
+      const b = clear(m.x, m.z, .5, 2.9);
+      if (b[0] < 0) { m.x -= b[1] * b[0]; m.z -= b[2] * b[0]; }
+      m.y = 1.7 + .6 * sin(T * .9 + m.o) + .3 * sin(T * 2.3 + m.o * 3);
+    }
+  }
+};
+
+function meet(a, b) { // both take on a colour and some of the other's rhythm
+  const ca = a.A, cb = b.A;
+  for (const [e, c, o] of [[a, cb, b], [b, ca, a]]) {
+    e.wait = rnd(5, 9); e.beat = mix(e.beat, o.own, .8);
+    if (e.m) e.m.reduce((p, m) => (hypot(m.x - o.x, m.z - o.z) < hypot(p.x - o.x, p.z - o.z) ? m : p)).c = c;
+    else { if (c !== e.A) e.next = c; if (!e.y && e.k !== 'rod') e.vy = 1.5; }
+  }
+}
+function step(dt) {
+  T += dt;
+  for (const e of all) {
+    e.age += dt; e.wait -= dt; e.beat = mix(e.beat, e.own, 1 - exp(-dt * .09));
+    MOVE[e.k](e, dt); fall(e, dt);
+    if (e.next) { if ((e.cut += dt * 1.6) >= 1.05) { e.cut = 1.05; e.B = e.next; e.next = null; } }
+    else if (e.B !== e.A && e.cut > e.to) e.cut = max(e.to, e.cut - dt * .9);
+    if (e.m && random() < dt * 5) { // a taken colour spreads, up to a point
+      const i = pick(e.n), m = e.m[i], o = e.k === 'file' ? e.m[i + (pick(2) ? 1 : -1)] : e.m[pick(e.n)];
+      if (o && m.c !== e.A && o.c === e.A && e.m.filter(q => q.c !== e.A).length < e.n * .45) o.c = m.c;
+    }
+    const away = abs(e.x) > HX + 3 || e.z < -HZ - 2.8 || e.z > HZ + 5;
+    if (e.k !== 'rod' && ((e.out && away) || abs(e.x) > HX + 7 || abs(e.z) > HZ + 8)) enter(e);
+  }
+  const here = all.filter(e => e.wait <= 0 && abs(e.x) < HX && abs(e.z) < HZ && !(e.k === 'rod' && (e.g < 1 || e.g > e.hold + 1.5)));
+  here.forEach((a, i) => { for (const b of here.slice(i + 1)) if (a.k !== b.k && a.wait <= 0 && b.wait <= 0 && hypot(a.x - b.x, a.z - b.z) < a.r + b.r + .45) meet(a, b); });
+  for (const w of waves) {
+    const r = w.r;
+    w.r += dt * 3.4;
+    for (const e of all) if (e !== w.by && e.k !== 'flock' && e.k !== 'rod') for (const m of e.m || [e]) { const d = hypot(m.x - w.x, m.z - w.z); if (d > r && d <= w.r && !m.y) m.vy = 3.1 * exp(-d * .22); }
+  }
+  waves = waves.filter(w => w.r < 9);
+}
+
+/* ---------- drawing ---------- */
+function put(k, x, y, z, q, sx, sy, sz, A, B, cut) { const m = solids[k]; if (m.n < ROOM) m.data.set([x, y, z, cut, ...q, sx, sy, sz, ...A, ...B], m.n++ * STRIDE); }
+const SHOW = {
+  ball(e) { put('ball', e.x, e.r + e.y, e.z, e.q, e.r, e.r, e.r, e.A, e.B, e.cut); },
+  box(e) { put('box', e.x, e.lift + e.y, e.z, mul(yaw(e.yaw), e.q), ...e.size, e.A, e.B, e.cut); },
+  disc(e) { const l = clamp(-e.w * .42, -.5, .5); put('disc', e.x, e.r * cos(l) + e.thick * abs(sin(l)) + e.y, e.z, mul(mul(yaw(e.hd), spin(1, 0, 0, l)), mul(TIP, spin(0, 1, 0, -e.a))), e.r, e.thick, e.r, e.A, e.B, e.cut); },
+  ring(e) { const k = e.p < .16 ? 1 - .3 * ease(e.p / .16) : .7 + .3 * ease((e.p - .16) / .84), t = e.R * (1.62 - .32 * k); put('ring', e.x, t * .3 + e.y, e.z, mul(yaw(e.seed + T * .12), TIP), e.R * k, e.R * k, t, e.A, e.B, e.cut); },
+  arch(e) { put('arch', e.x, e.R * sin(e.lift) + e.y, e.z, mul(yaw(e.flip > 0 ? e.b : e.b + PI), spin(0, 0, 1, e.lift * e.flip)), e.R, e.R, e.R, e.A, e.B, e.cut); },
+  cone(e) { const c = cos(e.a), s = sin(e.a); put('cone', e.x + c * .42 * e.R, e.y, e.z + s * .42 * e.R, mul(spin(-s, 0, c, .32 + .07 * sin(T * 1.3 + e.seed)), spin(0, 1, 0, -e.a * 1.7)), e.R, e.R, e.R, e.A, e.B, e.cut * .62); },
+  file(e) { e.m.forEach((m, i) => put('ball', m.x, m.r + m.y + .16 * max(0, sin(T * 5 - i * .7)), m.z, FLAT, m.r, m.r, m.r, m.c, m.c, 2)); },
+  rod(e) { const h = e.h * (ease(clamp(e.g / 1.5, 0, 1)) - ease(clamp((e.g - 1.5 - e.hold) / 1.5, 0, 1))); if (h > .001) put('rod', e.x, h - e.h, e.z, FLAT, e.R, e.h, e.R, e.A, e.B, e.cut); },
+  flock(e) { for (const m of e.m) put('dart', m.x, m.y, m.z, mul(yaw(atan2(m.vz, m.vx)), LAY), .7, .42, .7, m.c, m.c, 2); }
+};
+const light = new Float32Array(16), texel = new Float32Array(4), rings = new Float32Array(32);
+let sun, worn = 0, since = 0;
+function daylight() { // the light wanders; a low start lets long shadows draw in
+  const up = ease(min(1, since / 7)), az = -.82 + .55 * sin(T * .021) + .3 * sin(T * .0133 + 1) + .3 * (1 - up), el = (.46 + .09 * sin(T * .017 + 2)) * mix(.6, 1, up);
+  const ca = cos(az), sa = sin(az), ce = cos(el), se = sin(el), a = abs(sa) * HX + abs(ca) * HZ + 1, b = se * (abs(ca) * HX + abs(sa) * HZ) + 1, f = 2 * (HX + HZ) + 10, top = b + 4 * ce, h = (top + b) / 2, m = (top - b) / 2;
+  sun = [ce * ca, se, ce * sa];
+  light.set([-sa / a, -se * ca / h, -sun[0] / f, 0, 0, ce / h, -se / f, 0, ca / a, -se * sa / h, -sun[2] / f, 0, 0, -m / h, 0, 1]);
+  texel.set([.5 / a, .5 / h, 2 * f, 0]);
+}
+function solidsWith({ u }) { for (const k in solids) { const m = solids[k]; if (!m.n) continue; gl.bindVertexArray(m.vao); if (u.uAxis) gl.uniform3fv(u.uAxis, m.axis); gl.drawElementsInstanced(gl.TRIANGLES, m.count, gl.UNSIGNED_SHORT, 0, m.n); } }
+function imprint(dt) {
+  gl.bindFramebuffer(gl.FRAMEBUFFER, trace.fb); gl.viewport(0, 0, trace.w, trace.h);
+  gl.disable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE);
+  worn += dt * 5;
+  if (worn >= 1) {
+    gl.useProgram(PASS.wear.p); gl.uniform1f(PASS.wear.u.uBy, floor(worn) / 255); worn %= 1;
+    gl.blendEquation(gl.FUNC_REVERSE_SUBTRACT); gl.bindVertexArray(plane); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  }
+  if (strokeN) {
+    gl.useProgram(PASS.stroke.p); gl.uniform2f(PASS.stroke.u.uHalf, HX, HZ);
+    gl.bindBuffer(gl.ARRAY_BUFFER, strokeBuf); gl.bufferSubData(gl.ARRAY_BUFFER, 0, strokes, 0, strokeN * 6);
+    gl.blendEquation(gl.MAX); gl.bindVertexArray(strokeVao); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, strokeN);
+    strokeN = 0;
+  }
+  gl.disable(gl.BLEND);
+}
+function draw() {
+  daylight();
+  for (const k in solids) solids[k].n = 0;
+  for (const e of all) SHOW[e.k](e);
+  const seen = solids.ball.n; // the pointer casts a shadow and nothing else
+  if (touch.k > .01) { const k = ease(touch.k); put('ball', touch.x, 1.25 * k, touch.z, FLAT, .5 * k, 1.25 * k, .5 * k, DARK, DARK, 2); }
+  for (const k in solids) { const m = solids[k]; if (m.n) { gl.bindBuffer(gl.ARRAY_BUFFER, m.buf); gl.bufferSubData(gl.ARRAY_BUFFER, 0, m.data, 0, m.n * STRIDE); } }
+  gl.enable(gl.DEPTH_TEST);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, depthFb); gl.viewport(0, 0, MAP, MAP); gl.clear(gl.DEPTH_BUFFER_BIT);
+  gl.useProgram(PASS.depth.p); gl.uniformMatrix4fv(PASS.depth.u.uLight, false, light); solidsWith(PASS.depth);
+  solids.ball.n = seen;
+
+  const a = .5 + .5 * sin(T * .0137), b = (.5 + .5 * sin(T * .0091 + 2)) * .6;
+  const ground = GROUND[0].map((c, i) => mix(mix(c, GROUND[1][i], a), GROUND[2][i], b)), shade = ground.map((c, i) => c * SHADE[i]);
+  rings.fill(0); waves.slice(-8).forEach((w, i) => rings.set([w.x, w.z, w.r, (1 - w.r / 9) ** 1.5], i * 4));
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, canvas.width, canvas.height); gl.clear(gl.DEPTH_BUFFER_BIT);
+  [[depthTex, asDepth], [depthTex, asShadow], [trace.tex, null]].forEach(([t, s], i) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, t); gl.bindSampler(i, s); });
+  for (const { p, u } of [PASS.solid, PASS.ground]) {
+    gl.useProgram(p);
+    gl.uniformMatrix4fv(u.uView, false, view); gl.uniformMatrix4fv(u.uLight, false, light); gl.uniform4fv(u.uTexel, texel); gl.uniform3fv(u.uSun, sun);
+    gl.uniform1i(u.uDepth, 0); gl.uniform1i(u.uShadow, 1); gl.uniform1i(u.uTaps, taps); gl.uniform3fv(u.uGround, ground);
+    if (p === PASS.solid.p) { solidsWith(PASS.solid); continue; }
+    gl.uniform3fv(u.uShade, shade); gl.uniform1i(u.uTrace, 2); gl.uniform2f(u.uStep, 1 / trace.w, 1 / trace.h); gl.uniform2f(u.uHalf, HX, HZ); gl.uniform4fv(u.uWave, rings);
+    gl.bindVertexArray(plane); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  }
+  // leave no depth texture bound while it is drawn into
+  for (let i = 0; i < 3; i++) { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, null); gl.bindSampler(i, null); }
+  gl.activeTexture(gl.TEXTURE0);
+}
+
+/* ---------- running ---------- */
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+let frame = 0, last = 0, held = false, slow = 0, count = 0;
+function tick(now) {
+  const gap = now - last, dt = clamp(gap / 1000, .001, .034);
+  frame = requestAnimationFrame(tick); last = now; since += dt;
+  // too heavy for this screen: draw fewer pixels
+  slow = mix(slow, min(gap, 100), .05);
+  if (++count > 120 && slow > 24 && quality > .5) { quality *= .8; taps = 9; count = 0; slow = 16; layout(); }
+  touch.k += ((touch.until > now ? 1 : 0) - touch.k) * min(1, dt * 3);
+  touch.x += (touch.tx - touch.x) * min(1, dt * 7); touch.z += (touch.tz - touch.z) * min(1, dt * 7);
+  step(dt); imprint(dt); draw();
+}
+function run() {
+  cancelAnimationFrame(frame); frame = 0;
+  if (calm.matches) { since = 9; touch.k = 0; draw(); }
+  else if (!held && !document.hidden) { last = performance.now(); slow = 16; count = 0; frame = requestAnimationFrame(tick); }
+}
+function relayout() {
+  layout();
+  for (const e of all) if (clear(e.x, e.z, e.r * .9, e.h * .9)[0] < 0) enter(e, calm.matches);
+  if (!frame) draw();
+}
+const point = (e, ms) => {
+  if (calm.matches) return;
+  touch.tx = (e.clientX - W / 2) / U; touch.tz = (e.clientY - H / 2) / U / FORE; touch.until = performance.now() + ms;
+  if (touch.k < .03) { touch.x = touch.tx; touch.z = touch.tz; }
+};
+
+root.classList.add('live');
+layout();
+const crowd = clamp(HX * HZ * 4 / 1300, .45, 1.7);
+for (const k in KINDS) for (let i = max(1, round(KINDS[k].n * crowd)); i--;) { const e = { k }; all.push(e); enter(e, random() < .6); e.age = rnd(0, e.stay); }
+for (let i = 1; i <= 900; i++) { step(1 / 30); if (i % 10 === 0) imprint(1 / 3); } // begin in the middle of things
+draw(); run();
+
+addEventListener('resize', relayout);
+addEventListener('scroll', layout, { passive: true });
+addEventListener('pointermove', e => point(e, 5000));
+addEventListener('pointerdown', e => point(e, 5000));
+root.addEventListener('pointerleave', e => { touch.until = e.pointerType === 'mouse' ? 0 : performance.now() + 2500; });
+addEventListener('keydown', e => { if (e.code === 'Space' && !e.repeat && root.scrollHeight <= innerHeight) { e.preventDefault(); held = !held; run(); } });
+document.addEventListener('visibilitychange', run);
+calm.addEventListener('change', run);
+if (document.fonts) document.fonts.ready.then(relayout);
+canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); cancelAnimationFrame(frame); held = true; root.classList.remove('live'); });
+canvas.addEventListener('webglcontextrestored', () => location.reload());
+})();
+</script>
 </body>
 </html>
