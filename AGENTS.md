@@ -3,7 +3,8 @@
 Static Panagora landing page (`index.html`), the **canonical `apps.json`
 cross-promo catalog** consumed by the TVCanvas app suite, and the
 **legal-page templates** (`_templates/legal/`) that new Panagora apps copy
-for their privacy/terms pages. No build step, no runtime code.
+for their privacy/terms pages. No build step, no dependencies; the landing
+page's script is inline in `index.html`.
 
 > **Repo is PUBLIC.** Anything pushed here is world-readable immediately —
 > no secrets, no internal notes, no unreleased app names.

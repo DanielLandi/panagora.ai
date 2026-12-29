@@ -1,6 +1,6 @@
 # panagora.ai
 
-The static Panagora landing page and a few public resources. There is no build step and no runtime code.
+The static Panagora landing page and a few public resources. There is no build step and nothing to install; the landing page's script is inline.
 
 | Path | What it is |
 | --- | --- |
