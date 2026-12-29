@@ -1,0 +1,7 @@
+{
+  "name": "panagora-landing",
+  "compatibility_date": "2026-12-28",
+  "workers_dev": true,
+  "routes": [{ "pattern": "panagora.ai/*", "zone_name": "panagora.ai" }],
+  "assets": { "directory": "./", "html_handling": "none", "not_found_handling": "none" }
+}

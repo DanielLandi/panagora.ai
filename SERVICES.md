@@ -10,6 +10,7 @@ Public service dependencies for this site.
 |---|---|
 | **GitHub** | Hosts this public repository. |
 | **GitHub Pages** | Hosts the site and public resources at `https://daniellandi.github.io/panagora.ai/`. |
+| **Cloudflare Workers** | Serves the site's static files at `https://panagora.ai/`, configured in `wrangler.jsonc`. No Worker code. |
 | **Cloudflare** | Domain registration and DNS for `panagora.ai`; managed separately from this repository. |
 | **Cloudflare Email Routing** | Routes email sent to the public privacy contact, `privacy@panagora.ai`. |
 

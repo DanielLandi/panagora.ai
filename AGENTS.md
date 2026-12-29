@@ -13,9 +13,12 @@ for their privacy/terms pages. No build step, no runtime code.
 This is a **Tier C repo** (static site / config): edit and push to `main`
 directly. A push triggers a GitHub Pages rebuild.
 
-**Hosting:** GitHub Pages serves `main` root at
-`https://daniellandi.github.io/panagora.ai/`; the `panagora.ai` apex is
-**not** wired to it (no CNAME). Apps fetch `apps.json` by whatever URL they
+**Hosting:** a push to `main` updates two copies of the site. A Cloudflare
+Worker that holds only static files (`wrangler.jsonc`) serves
+`https://panagora.ai/`, and GitHub Pages serves
+`https://daniellandi.github.io/panagora.ai/`. The Worker publishes every file
+in the repo except those listed in `.assetsignore`, so add any new file that is
+not part of the site there. Apps fetch `apps.json` by whatever URL they
 were shipped with; confirm the consumer URL before moving or renaming anything.
 
 ## Work tracking
